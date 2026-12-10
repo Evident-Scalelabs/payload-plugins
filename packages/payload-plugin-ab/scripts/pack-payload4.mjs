@@ -21,11 +21,11 @@ cpSync(source, stage, {
 cpSync(fileURLToPath(new URL("../../../LICENSE", import.meta.url)), join(stage, "LICENSE"));
 const manifestPath = join(stage, "package.json");
 const manifest = JSON.parse(readFileSync(manifestPath, "utf8"));
-manifest.version += "-evident.payload4.5";
+manifest.version += "-evident.payload4.6";
 Object.assign(manifest.devDependencies, {
-  "@payloadcms/ui": "4.0.0-beta.12",
-  payload: "4.0.0-beta.12",
-  next: "16.4.6",
+  "@payloadcms/ui": "4.0.0-beta.13",
+  payload: "4.0.0-beta.13",
+  next: "16.5.1",
   react: "19.3.1",
   "react-dom": "19.3.1",
   "@types/react": "19.3.0",

@@ -1,6 +1,6 @@
 # Evident Payload 4 A/B compatibility trial
 
-Based on FocusReactive `b645ef0c849e8390f0b0bca91885580e1fc6a36c`, in the same fork as the accepted SEO port. This package is tested on Payload/UI **4.0.0-beta.2**, Next **16.4.0**, React **19.3.0**, Node **24.15.0**. Beta.5, beta.6, beta.11 and beta.12 are also admitted after the verification below; other betas require another test.
+Based on FocusReactive `b645ef0c849e8390f0b0bca91885580e1fc6a36c`, in the same fork as the accepted SEO port. This package is tested on Payload/UI **4.0.0-beta.2**, Next **16.4.0**, React **19.3.0**, Node **24.15.0**. Beta.5, beta.6, beta.11, beta.12 and beta.13 are also admitted after the verification below; other betas require another test.
 
 ## Maintained delta
 
@@ -49,3 +49,7 @@ JavaScript and declarations build successfully; native beta.11 tests pass **53/5
 ## Beta.12 compatibility
 
 The standalone build produces `2.10.1-evident.payload4.5` with Payload and UI 4.0.0-beta.12, Next 16.4.6 and React 19.3.1 on Node 24.22.3. The plugin admits the exact new beta alongside its previous peers. All 53 A/B tests passed.
+
+## Beta.13 compatibility — 2026-12-10
+
+The standalone build produces `2.10.1-evident.payload4.6` with Payload and UI 4.0.0-beta.13, Next 16.5.1 and React 19.3.1 on Node 24.22.3. The plugin admits the exact new beta alongside its previous peers. All 53 A/B tests passed.
