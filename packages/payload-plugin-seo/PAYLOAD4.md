@@ -2,7 +2,7 @@
 
 Based on FocusReactive `main` at `b645ef0c84` (19 October 2026). This fork evaluates **SEO only** for Cedar Valley. Other packages retain their upstream configuration and are not certified for Payload 4.
 
-The tested host is Payload / `@payloadcms/*` **4.0.0-beta.2**, Next **16.4.0**, React **19.3.0**, Lucide **1.56.0**, Node **24.15.0**. The peer range admits this exact Payload beta; beta.5, beta.6, beta.11 and beta.12 are also admitted after the verification below; other betas need their own test.
+The tested host is Payload / `@payloadcms/*` **4.0.0-beta.2**, Next **16.4.0**, React **19.3.0**, Lucide **1.56.0**, Node **24.15.0**. The peer range admits this exact Payload beta; beta.5, beta.6, beta.11, beta.12 and beta.13 are also admitted after the verification below; other betas need their own test.
 
 ## Maintained changes
 
@@ -59,3 +59,7 @@ JavaScript, isolated CSS and declarations build successfully. Native beta.11 tes
 ## Beta.12 compatibility
 
 The standalone build produces `1.10.1-evident.payload4.6` with Payload and UI 4.0.0-beta.12, Next 16.4.6 and React 19.3.1 on Node 24.22.3. The plugin admits the exact new beta alongside its previous peers. 358 of 363 SEO tests passed. The five failures match the documented beta.11 baseline (badge styling, keyphrase density, empty subheadings, inclusive grouping and description-length bands).
+
+## Beta.13 compatibility — 2026-12-10
+
+The standalone build produces `1.10.1-evident.payload4.7` with Payload and UI 4.0.0-beta.13, Next 16.5.1 and React 19.3.1 on Node 24.22.3. The plugin admits the exact new beta alongside its previous peers. 358 of 363 SEO tests passed, with the same five baseline failures as beta.11 and beta.12. Beta.13's one breaking change (an `interfaceName` collision now fails `generate:types`) does not touch this plugin, which adds no fields.
