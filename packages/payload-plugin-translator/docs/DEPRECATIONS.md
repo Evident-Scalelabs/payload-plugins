@@ -47,7 +47,7 @@ the single source of truth — code annotations link here by anchor instead of d
 - **Why:** the relationship field validates the stored value's type against the target collection's
   ID type, so a string id for a number-id collection silently fails validation and the job hangs in
   `processing`. Flat text fields make the job input ID-agnostic. See
-  [jobs ID-agnostic migration](./plans/2026-06-05-jobs-id-agnostic-migration.md).
+  jobs ID-agnostic migration.
 - **Migration:** expand/contract. New jobs write text fields; the relationship field stays as a
   read-only fallback (`required: false`, `admin.readOnly: true`) so jobs queued before the change
   remain readable. Removed (along with the fallback read path) in the next major.
@@ -68,7 +68,7 @@ the single source of truth — code annotations link here by anchor instead of d
 - **Remove in:** next major
 - **Why:** a job per locale meant Payload ran a document's locales through `Promise.all`, and every
   write it makes is a whole-document version snapshot — so the second locale's snapshot dropped the
-  first's work. See [locale workflow](./plans/2026-09-04-locale-workflow.task.md).
+  first's work. See locale workflow.
 - **Migration:** expand/contract. Nothing writes the task shape any more, but rows queued before the
   upgrade are still in `payload-jobs`, so every read keeps a fallback for them. Removing the fallback
   strands those rows: cancel, stale-lock reclaim and the status panels stop finding them, silently.
