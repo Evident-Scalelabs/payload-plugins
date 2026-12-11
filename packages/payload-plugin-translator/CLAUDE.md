@@ -38,10 +38,9 @@ Scope:
 - Don't backfill `@since` on pre-existing API; the practice starts from the change
   that introduces it.
 
-## Design docs
+## Deprecations
 
-Non-trivial work is designed in a committed doc under [docs/plans/](docs/plans)
-before implementation. Deprecations are tracked in
+Deprecations are tracked in
 [docs/DEPRECATIONS.md](docs/DEPRECATIONS.md) (keyed by date + PR, removal = next major).
 
 ## Grouping files inside a module
