@@ -13,7 +13,8 @@ pre-commit:
 pre-push:
   jobs:
     - name: check-types
-      run: bunx turbo run check-types
+      # Packages are what sites install; the demo apps need a private repo and fail on main.
+      run: bunx turbo run check-types --filter='./packages/*'
   # NOTE: full `ultracite check` is intentionally not in pre-push yet.
   # The legacy codebase has ~3437 opinion-level warnings from the curated
   # ruleset; we adopt incrementally — pre-commit auto-fixes anything staged.
