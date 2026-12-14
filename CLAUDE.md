@@ -24,6 +24,8 @@ bunx turbo run build --filter='./packages/*'
 bun run lint
 ```
 
+Without access to the private `payload-content-agent` repo (needed by `apps/content-agent-demo`), install with `bun install --filter './packages/*'` and gate with `bunx turbo run build test check-types --filter='./packages/*'`. Run it from a checkout path with no dot-directory (`.claude`, `.worktrees`): Tailwind's scanner skips hidden paths and the SEO build's `verify-dist` then fails.
+
 For a compatibility change, use the owning package's Payload 4 build/check procedure and verify the real site consumer. Docs-only changes check touched links/frontmatter and `git diff --check`; they need no package install.
 
 ## Release ownership
