@@ -14,7 +14,7 @@ jobs:
     name: Delete preview/${{ github.head_ref }}
     runs-on: ubuntu-latest
     # Fork PRs get no Neon preview branch and cannot read repository secrets.
-    if: github.event.pull_request.head.repo.full_name == github.repository
+    if: github.repository == 'focusreactive/payload-plugins' && github.event.pull_request.head.repo.full_name == github.repository
     steps:
       - uses: neondatabase/delete-branch-action@v3
         with:
