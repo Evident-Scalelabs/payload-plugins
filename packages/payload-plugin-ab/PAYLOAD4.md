@@ -20,7 +20,7 @@ With the actual Node 24.22.3+ executable and Bun on PATH:
 node packages/payload-plugin-ab/scripts/pack-payload4.mjs /absolute/output/directory
 ```
 
-The helper stages only A/B, includes the upstream license, pins the tested host dependencies, builds JS/declarations and packs `2.10.1-evident.payload4.5`. Its suffix changes only the staged manifest; upstream source versions stay semantic-release-owned. It does not publish to npm or run the monorepo release workflow.
+The helper stages only A/B, includes the upstream license, pins the tested host dependencies, builds JS/declarations and packs `2.10.1-evident.payload4.6` (beta.13; the script holds the current pins and suffix). Its suffix changes only the staged manifest; upstream source versions stay semantic-release-owned. It does not publish to npm or run the monorepo release workflow.
 
 Stock v3 and unmodified v4 both build and pass **48/48 tests**. The five new public-plugin/middleware regression checks first fail on stock source, then the patched v3 and v4 builds both pass **53/53**. No tests are deleted or relaxed. The workspace lock validates in frozen mode. Cedar's real editor/renderer, native migrations and browser assignment acceptance are recorded separately in its A/B trial document; a package build alone is insufficient.
 

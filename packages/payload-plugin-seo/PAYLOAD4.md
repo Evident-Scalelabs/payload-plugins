@@ -21,7 +21,7 @@ From the repository root, using the actual Node 24.22.3+ executable and Bun:
 node packages/payload-plugin-seo/scripts/pack-payload4.mjs /absolute/output/directory
 ```
 
-The helper stages only SEO in a temporary directory, pins its build dependencies to the tested host, includes the upstream license, builds JavaScript/CSS/declarations and packs `1.10.1-evident.payload4.6`. It prints the staging directory so `bun run test` can run there. The suffix is applied only to the staged package; upstream source versions remain semantic-release-owned. It does not publish to npm or run the monorepo release workflow.
+The helper stages only SEO in a temporary directory, pins its build dependencies to the tested host, includes the upstream license, builds JavaScript/CSS/declarations and packs `1.10.1-evident.payload4.7` (beta.13; the script holds the current pins and suffix). It prints the staging directory so `bun run test` can run there. The suffix is applied only to the staged package; upstream source versions remain semantic-release-owned. It does not publish to npm or run the monorepo release workflow.
 
 Publish the resulting tarball as an experimental GitHub release on the Evident fork, tagged at the exact source commit. Cedar pins the release asset URL; its npm lockfile records the tarball integrity. A raw GitHub dependency points at the monorepo root and does not provide this built subpackage.
 
