@@ -17,16 +17,14 @@ Use a task-owned worktree from current `origin/main` and a PR to `main`. Follow 
 
 ## Commands and verification
 
-```bash
-bun install
-bun run build
-bunx turbo run build --filter='./packages/*'
-bun run lint
-```
+- For docs, review touched links and frontmatter and run `git diff --check`. No package install is needed.
+- For Payload 4 compatibility, follow the package guide ([SEO](packages/payload-plugin-seo/PAYLOAD4.md) or [A/B](packages/payload-plugin-ab/PAYLOAD4.md)). Verify the built asset in the actual site. The workspace uses Payload 3.
+- For a single workspace plugin, scope its build, tests and type check to that package. For example, `bunx turbo run build test check-types --filter='./packages/payload-plugin-translator'`.
+- For changes to shared workspace code, configuration or dependencies, run `bunx turbo run build test check-types --filter='./packages/*'`. Use `bun run build` for the whole workspace including demo apps only when you need them and can access their private dependencies.
 
-Without access to the private `payload-content-agent` repo (needed by `apps/content-agent-demo`), install with `bun install --filter 'payload-plugins' --filter './packages/*'` (the first filter brings the root tools: `tsgo`, `turbo`, `lefthook`) and gate with `bunx turbo run build test check-types --filter='./packages/*'`. Run it from a checkout path with no dot-directory (`.claude`, `.worktrees`): Tailwind's scanner skips hidden paths and the SEO build's `verify-dist` then fails.
+To install just the packages and root tools without the private demo dependency, use `bun install --filter 'payload-plugins' --filter './packages/*'`. Run builds outside hidden directories like `.worktrees` because Tailwind skips them and the SEO build's `verify-dist` then fails.
 
-For a compatibility change, use the owning package's Payload 4 build/check procedure and verify the real site consumer. Docs-only changes check touched links/frontmatter and `git diff --check`; they need no package install.
+Lefthook formats staged source files. Before a push it compares the branch with `origin/main` and runs the available package type checks for changed packages and their dependents. Docs alone skip this step. Shared configuration, manifests, the lockfile or an unavailable comparison base select all packages. Keep demo apps out of this hook.
 
 ## Release ownership
 

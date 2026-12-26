@@ -26,7 +26,7 @@ Stock v3 and unmodified v4 both build and pass **48/48 tests**. The five new pub
 
 ## Upstream updates
 
-Fetch `upstream/main` and review the four small source changes above when merging updates into the Evident fork. Rebuild, compare stock/patched tests, then run Cedar's `verify:ab` against the built release asset. Every accepted package gets a new immutable experimental tag/asset, exact source commit and application lock integrity. Never replace an existing pinned tarball. Preserve the existing SEO pin and compatibility patch.
+Fetch `upstream/main` and review the four small source changes above when merging updates into the Evident fork. Rebuild, compare stock/patched tests, then verify [Cedar’s variant assignment and rendering](https://github.com/Evident-Scalelabs/wayfinder-test-site/blob/main/docs/FOCUSREACTIVE_AB.md#reviewing-a-variant) with the built asset on a local copy. Every accepted package gets a new immutable experimental tag/asset, exact source commit and application lock integrity. Never replace an existing pinned tarball. Preserve the existing SEO pin and compatibility patch.
 
 ## Beta.5 compatibility — 2026-10-28
 

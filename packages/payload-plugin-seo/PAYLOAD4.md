@@ -34,7 +34,7 @@ Publish the resulting tarball as an experimental GitHub release on the Evident f
 
 ## Taking upstream updates
 
-Keep `upstream` pointed at `https://github.com/focusreactive/payload-plugins.git`. Fetch and merge upstream into the task-owned compatibility branch, reviewing the small runtime changes above. Rebuild the tarball, compare the stock/patched tests, and run Cedar's `verify:seo` against the new asset before changing its pin. Create a new release tag and asset for every accepted build; do not replace an existing pinned tarball.
+Keep `upstream` pointed at `https://github.com/focusreactive/payload-plugins.git`. Fetch and merge upstream into the task-owned compatibility branch, reviewing the small runtime changes above. Rebuild the tarball, compare the stock/patched tests, and verify [Cedar’s SEO editor](https://github.com/Evident-Scalelabs/wayfinder-test-site/blob/main/docs/FOCUSREACTIVE_SEO.md#integration) with the new asset on a local copy before changing the pin. Check that unsaved title edits reach the preview without a page write. Create a new release tag and asset for every accepted build; do not replace an existing pinned tarball.
 
 ## Beta.5 compatibility — 2026-10-28
 

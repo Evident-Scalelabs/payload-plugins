@@ -13,8 +13,16 @@ pre-commit:
 pre-push:
   jobs:
     - name: check-types
-      # Packages are what sites install; the demo apps need a private repo and fail on main.
-      run: bunx turbo run check-types --filter='./packages/*'
+      # Compare committed trees so deletions count too. The demo apps need a private repo.
+      run: |
+        if ! base=$(git merge-base origin/main HEAD 2>/dev/null) ||
+           ! git diff --quiet --no-renames "$base" HEAD -- \
+             package.json bun.lock bunfig.toml .npmrc turbo.json 'tsconfig*.json' \
+             'packages/*/package.json' 'apps/*/package.json' packages/typescript-config packages/tailwind-config ':!*.md'; then
+          bunx turbo run check-types --filter='./packages/*'
+        elif ! git diff --quiet --no-renames "$base" HEAD -- packages ':!*.md' ':!packages/*/docs/**'; then
+          bunx turbo run check-types --filter="...{./packages/*}[$base...HEAD]" --filter='!./apps/*'
+        fi
   # NOTE: full `ultracite check` is intentionally not in pre-push yet.
   # The legacy codebase has ~3437 opinion-level warnings from the curated
   # ruleset; we adopt incrementally — pre-commit auto-fixes anything staged.
