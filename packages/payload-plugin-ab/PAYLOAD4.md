@@ -1,6 +1,6 @@
 # Evident Payload 4 A/B compatibility trial
 
-Based on FocusReactive `b645ef0c849e8390f0b0bca91885580e1fc6a36c`, in the same fork as the accepted SEO port. This package is tested on Payload/UI **4.0.0-beta.2**, Next **16.4.0**, React **19.3.0**, Node **24.15.0**. Beta.5, beta.6, beta.11, beta.12 and beta.13 are also admitted after the verification below; other betas require another test.
+Based on FocusReactive `b645ef0c849e8390f0b0bca91885580e1fc6a36c`, in the same fork as the accepted SEO port. This package is tested on Payload/UI **4.0.0-beta.2**, Next **16.4.0**, React **19.3.0**, Node **24.15.0**. Beta.5, beta.6, beta.11, beta.12, beta.13 and beta.15 are also admitted after the verification below; other betas require another test.
 
 ## Maintained delta
 
@@ -20,7 +20,7 @@ With the actual Node 24.22.3+ executable and Bun on PATH:
 node packages/payload-plugin-ab/scripts/pack-payload4.mjs /absolute/output/directory
 ```
 
-The helper stages only A/B, includes the upstream license, pins the tested host dependencies, builds JS/declarations and packs `2.10.1-evident.payload4.6` (beta.13; the script holds the current pins and suffix). Its suffix changes only the staged manifest; upstream source versions stay semantic-release-owned. It does not publish to npm or run the monorepo release workflow.
+The helper stages only A/B, includes the upstream license, pins the tested host dependencies, builds JS/declarations and packs `2.10.1-evident.payload4.7` (beta.15; the script holds the current pins and suffix). Its suffix changes only the staged manifest; upstream source versions stay semantic-release-owned. It does not publish to npm or run the monorepo release workflow.
 
 Stock v3 and unmodified v4 both build and pass **48/48 tests**. The five new public-plugin/middleware regression checks first fail on stock source, then the patched v3 and v4 builds both pass **53/53**. No tests are deleted or relaxed. The workspace lock validates in frozen mode. Cedar's real editor/renderer, native migrations and browser assignment acceptance are recorded separately in its A/B trial document; a package build alone is insufficient.
 
@@ -53,3 +53,7 @@ The standalone build produces `2.10.1-evident.payload4.5` with Payload and UI 4.
 ## Beta.13 compatibility — 2026-12-10
 
 The standalone build produces `2.10.1-evident.payload4.6` with Payload and UI 4.0.0-beta.13, Next 16.5.1 and React 19.3.1 on Node 24.22.3. The plugin admits the exact new beta alongside its previous peers. All 53 A/B tests passed.
+
+## Beta.15 compatibility — 2026-12-29
+
+The standalone build produces `2.10.1-evident.payload4.7` with Payload and UI 4.0.0-beta.15, Next 16.5.3 and React 19.3.1 on Node 24.22.3. The plugin admits the exact new beta alongside its previous peers; beta.14 was not tested. All 53 A/B tests passed. The SEO package has no beta.15 build: Cedar replaced it with its own search preview, and other sites stay on their pinned release.
